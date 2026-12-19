@@ -56,7 +56,7 @@ header.app-header {
 
 .file-badges { display: flex; gap: 8px; align-items: center; }
 .file-badge { font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 600; font-family: monospace; }
-.badge-old { background: #f3f4f6; color: #6b7280; }
+.badge-old { background: #f3f4f6; color: var(--text-secondary); }
 .badge-new { background: var(--accent-light); color: #158568; }
 .badge-arrow { color: var(--text-muted); font-size: 13px; }
 
@@ -93,9 +93,9 @@ header.app-header {
   align-items: center;
   justify-content: space-between;
 }
-.sidebar-head h2 { font-size: 12px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: .06em; }
+.sidebar-head h2 { font-size: 12px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .06em; }
 .clear-history-btn {
-  font-size: 11px; color: #9ca3af; background: none; border: none;
+  font-size: 11px; color: var(--text-muted); background: none; border: none;
   cursor: pointer; padding: 2px 6px; border-radius: 4px;
   display: inline-flex; align-items: center; gap: 4px;
 }
@@ -123,7 +123,7 @@ header.app-header {
 }
 .h-item:hover { background: #f9fafb; }
 .h-item.active { background: var(--accent-light); border-left-color: var(--accent); }
-.h-item-date { font-size: 10px; color: #9ca3af; margin-bottom: 3px; }
+.h-item-date { font-size: 10px; color: var(--text-muted); margin-bottom: 3px; }
 .h-item-files {
   font-size: 12px; font-weight: 600; color: #374151;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -157,7 +157,7 @@ header.app-header {
 /* ── Upload screen ── */
 #uploadScreen { max-width: 640px; margin: 40px auto; padding: 0 24px; width: 100%; }
 .upload-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-.upload-sub { font-size: 13px; color: #6b7280; margin-bottom: 24px; line-height: 1.6; }
+.upload-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
 .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
 .drop-zone {
   background: #f9fafb;
@@ -171,9 +171,9 @@ header.app-header {
 }
 .drop-zone:hover { border-color: #70CEB5; background: #F4FBF9; }
 .drop-zone.loaded { border-color: #22c55e; border-style: solid; background: #f0fdf4; }
-.dz-icon { margin-bottom: 8px; display: flex; justify-content: center; color: #6b7280; }
+.dz-icon { margin-bottom: 8px; display: flex; justify-content: center; color: var(--text-secondary); }
 .dz-label { font-size: 13px; color: #374151; font-weight: 600; margin-bottom: 4px; }
-.dz-sub { font-size: 12px; color: #9ca3af; }
+.dz-sub { font-size: 12px; color: var(--text-muted); }
 .dz-file { font-size: 11px; color: #16a34a; font-weight: 600; margin-top: 8px; word-break: break-all; }
 input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .dz-delete {
@@ -193,7 +193,7 @@ input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   border: 1px solid #e5e7eb;
   display: none;
 }
-.key-section h3 { font-size: 12px; font-weight: 700; color: #6b7280; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .05em; display: flex; align-items: center; gap: 5px; }
+.key-section h3 { font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .05em; display: flex; align-items: center; gap: 5px; }
 .key-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .key-chip {
   display: flex; align-items: center; gap: 5px;
@@ -247,8 +247,8 @@ input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .stat-removed .stat-num { color: #dc2626; }
 .stat-date    .stat-num { color: #d97706; }
 .stat-status  .stat-num { color: #7c3aed; }
-.stat-label { font-size: 11px; color: #6b7280; margin-top: 5px; }
-.stat-sub   { font-size: 10px; color: #9ca3af; margin-top: 2px; }
+.stat-label { font-size: 11px; color: var(--text-secondary); margin-top: 5px; }
+.stat-sub   { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
 
 .section { max-width: 860px; margin: 20px auto 0; padding: 0 24px 40px; display: none; width: 100%; }
 .section.active { display: block; }
@@ -285,9 +285,9 @@ input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .card-date    .card-icon { background: #fef3c7; color: #d97706; }
 .card-status  .card-icon { background: #ede9fe; color: #7c3aed; }
 .card-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
-.card-meta { font-size: 12px; color: #6b7280; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.card-meta { font-size: 12px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .card-meta span { display: inline-flex; align-items: center; gap: 3px; }
-.card-id { font-size: 10px; color: #9ca3af; font-family: monospace; white-space: nowrap; }
+.card-id { font-size: 10px; color: var(--text-muted); font-family: monospace; white-space: nowrap; }
 
 .date-change {
   margin-top: 6px; background: #fffbeb; border-radius: 6px;
@@ -306,7 +306,7 @@ input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .pill-applied { background: #dcfce7; color: #16a34a; }
 .pill-other   { background: #f3f4f6; color: #374151; }
 
-.empty { text-align: center; padding: 40px 20px; color: #9ca3af; font-size: 13px; }
+.empty { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 13px; }
 .empty-icon { margin-bottom: 10px; display: flex; justify-content: center; }
 
 .back-btn {
@@ -817,7 +817,7 @@ function renderCards(containerId, rows, type, cols) {
           ${event ? `<span>${icon('clipboardList',12)} ${event}</span>` : ''}
           ${email ? `<span>${icon('mail',12)} ${email}</span>` : ''}
         </div>
-        ${updated ? `<div class="card-meta" style="margin-top:4px;color:#9ca3af">申込更新: ${updated}</div>` : ''}
+        ${updated ? `<div class="card-meta" style="margin-top:4px;color:var(--text-muted)">申込更新: ${updated}</div>` : ''}
       </div>
       <div class="card-id">${id}</div>
     </div>`;
@@ -844,7 +844,7 @@ function renderDateCards(containerId, items, cols) {
         </div>
         <div class="date-change">
           <span class="date-old">${od}</span>
-          <span style="color:#9ca3af">→</span>
+          <span style="color:var(--text-muted)">→</span>
           <span class="date-new">${nd}</span>
         </div>
       </div>
@@ -874,7 +874,7 @@ function renderStatusCards(containerId, items, cols) {
         </div>
         <div class="status-change">
           <span class="pill ${pc(s1)}">${esc(s1)}</span>
-          <span style="color:#9ca3af">→</span>
+          <span style="color:var(--text-muted)">→</span>
           <span class="pill ${pc(s2)}">${esc(s2)}</span>
         </div>
       </div>
