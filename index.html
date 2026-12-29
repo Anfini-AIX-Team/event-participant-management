@@ -344,7 +344,7 @@ input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   <div class="header-center">
     <div class="file-badges" id="headerBadges" style="display:none">
       <span class="file-badge badge-old" id="badge1">—</span>
-      <span class="badge-arrow">→</span>
+      <span class="badge-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       <span class="file-badge badge-new" id="badge2">—</span>
     </div>
   </div>
@@ -409,7 +409,7 @@ input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 
     <!-- Result -->
     <div id="resultScreen">
-      <button class="back-btn" onclick="goUpload()">← 別のファイルを比較</button>
+      <button class="back-btn" onclick="goUpload()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="m15 18-6-6 6-6"/></svg>別のファイルを比較</button>
 
       <div class="summary">
         <div class="stat stat-added" onclick="showSec('added')">
@@ -846,7 +846,7 @@ function renderDateCards(containerId, items, cols) {
         </div>
         <div class="date-change">
           <span class="date-old">${od}</span>
-          <span style="color:var(--text-muted)">→</span>
+          <span style="color:var(--text-muted)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
           <span class="date-new">${nd}</span>
         </div>
       </div>
@@ -876,7 +876,7 @@ function renderStatusCards(containerId, items, cols) {
         </div>
         <div class="status-change">
           <span class="pill ${pc(s1)}">${esc(s1)}</span>
-          <span style="color:var(--text-muted)">→</span>
+          <span style="color:var(--text-muted)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
           <span class="pill ${pc(s2)}">${esc(s2)}</span>
         </div>
       </div>
