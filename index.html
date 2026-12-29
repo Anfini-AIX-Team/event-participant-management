@@ -320,12 +320,45 @@ input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 }
 .back-btn:hover { background: #f3f4f6; }
 
-@media (max-width: 700px) {
-  .sidebar { display: none; }
-  .upload-grid { grid-template-columns: 1fr; }
-  .summary { grid-template-columns: 1fr 1fr; }
-  .card { grid-template-columns: 34px 1fr; }
+/* スマホ（720px 以下） */
+@media (max-width: 720px) {
+  header.app-header { flex-wrap: wrap; height: auto; min-height: 60px; padding: 10px 16px; gap: 8px 12px; position: sticky; top: 0; }
+  .app-title { margin-right: 0; }
+  .header-center { order: 9; flex: 0 1 100%; height: auto; min-width: 0; }
+  .header-center:not(:has(.file-badges[style*="flex"])) { display: none; }
+  .file-badges { min-width: 0; max-width: 100%; gap: 6px; }
+  .file-badge { min-width: 0; border-radius: 8px; line-height: 1.4; overflow-wrap: anywhere; }
+  .badge-arrow { flex: none; }
+  .portal-btn { width: 32px; padding: 0; justify-content: center; gap: 0; font-size: 0; }
+
+  /* 履歴は、ファイルを選ぶ画面の下に並べる（結果の画面では出さない） */
+  .app-body { flex-direction: column; height: auto; overflow: visible; }
+  .main { flex: none; overflow: visible; }
+  .sidebar { display: flex; order: 2; width: auto; margin: 0 16px 40px; border: 1px solid var(--border); border-radius: 12px; }
+  .app-body:has(#uploadScreen[style*="none"]) .sidebar { display: none; }
+  .history-list { flex: none; }
+  .history-empty { color: var(--text-muted); }
+  .clear-history-btn { min-height: 32px; }
+  .h-item { padding-right: 52px; }
+  .h-item-del { display: flex; align-items: center; justify-content: center; top: 50%; right: 10px; width: 32px; height: 32px; margin-top: -16px; color: var(--text-muted); }
+
+  #uploadScreen { margin: 0 auto; padding: 20px 16px 24px; }
+  .upload-sub { margin-bottom: 16px; }
+  .upload-grid { grid-template-columns: minmax(0, 1fr); }
+  .drop-zone { padding: 20px 44px; }
+  .dz-delete { width: 32px; height: 32px; }
+  .key-section { padding: 16px; }
+  .key-chip { min-height: 32px; }
+  .back-btn { min-height: 32px; margin: 14px 16px 0; }
+  .summary { grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 0; }
+  .stat { padding: 12px 14px; }
+  .section { padding: 0 16px 40px; }
+  .section-title, .section-count { white-space: nowrap; }
+  .card { grid-template-columns: 34px minmax(0, 1fr); padding: 14px; }
   .card-id { display: none; }
+  .card-meta { gap: 4px 10px; }
+  .card-meta span { min-width: 0; align-items: flex-start; overflow-wrap: anywhere; }
+  .card-meta span svg { margin-top: 3px; }
 }
 </style>
 </head>
@@ -350,7 +383,7 @@ input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   </div>
 
   <div class="header-right">
-    <button class="portal-btn" onclick="if(window.opener && !window.opener.closed){ window.opener.focus(); window.close(); } else { window.location.href='https://anfini-aix-team.github.io/Top/'; }">
+    <button class="portal-btn" title="ポータルへ戻る" onclick="if(window.opener && !window.opener.closed){ window.opener.focus(); window.close(); } else { window.location.href='https://anfini-aix-team.github.io/Top/'; }">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
       ポータルへ戻る
     </button>
