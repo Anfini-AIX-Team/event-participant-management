@@ -21,6 +21,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   --border: #E4E7EC;
   --accent: #1CB18A;
   --accent-light: #E8F7F3;
+  --accent-ink: #158568;
   --text-primary: #111827;
   --text-secondary: #6b7280;
   --text-muted: #9ca3af;
@@ -31,8 +32,6 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   background: var(--bg);
   color: var(--text-primary);
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
 /* ── Header（共通フォーマット：高さ68px固定、ロゴ36px、タイトル16px/600） ── */
@@ -60,213 +59,79 @@ header.app-header {
 }
 .logo-badge svg { width: 22px; height: 22px; }
 .app-title { font-size: 16px; font-weight: 600; color: var(--text-primary); margin: 0 20px 0 0; white-space: nowrap; line-height: 1; }
-.header-center { display: flex; align-items: center; height: 36px; }
-.header-right { margin-left: auto; display: flex; align-items: center; height: 36px; gap: 12px; }
+  /* ---- 画面の組み立て（ほかの社内アプリと同じ寸法） ---- */
+  .page { width: 100%; max-width: 1448px; margin: 0 auto; padding: 14px 28px 48px; }
+  .page-head { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 32px; margin: 6px 0 14px; }
+  .page-head .ttl { flex: 1; min-width: 0; margin: 0; font-size: 18px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+  .back-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; margin: 0 -4px 0 -8px; padding: 0; border: none; border-radius: 8px; background: none; color: var(--text-secondary); cursor: pointer; }
+  .back-btn > svg { display: block; width: 18px; height: 18px; }
+  .bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 32px; margin-bottom: 12px; }
+  .bar .ttl { margin: 0; font-size: 15px; font-weight: 600; } .bar .push { margin-left: auto; }
+  .count { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  table.list { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+  table.list th { position: sticky; top: 68px; z-index: 2; padding: 7px 10px; background: #EAEDF0; color: #374151; font-size: 13px; font-weight: 600; line-height: 1.3; text-align: left; white-space: nowrap; box-shadow: inset 0 -1px 0 var(--border); }
+  table.list td { padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; line-height: 1.6; overflow-wrap: anywhere; }
+  table.list tr:last-child td { border-bottom: none; }
+  table.list :is(th, td):first-child { padding-left: 18px; } table.list :is(th, td):last-child { padding-right: 18px; }
+  table.list th:first-child { border-top-left-radius: 11px; } table.list th:last-child { border-top-right-radius: 11px; }
+  table.list .nw { white-space: nowrap; overflow-wrap: normal; } table.list .sub { color: var(--text-secondary); }
+  table.list .ops { width: 1%; white-space: nowrap; } .ops > div { display: flex; justify-content: flex-end; gap: 6px; }
+  table.list td.none { padding: 28px 18px; text-align: center; color: var(--text-muted); }
+  .name-link { padding: 0; border: none; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+  .ib { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-secondary); cursor: pointer; }
+  .ib > svg { display: block; margin: 0; } .ib:disabled { opacity: .4; cursor: default; }
+  @media (hover: hover) and (pointer: fine) {
+    table.list tr.go { cursor: pointer; } table.list tbody tr:not(:has(> td.none)):hover > td { background: #F5F6F8; }
+    table.list tbody tr:last-child:hover > td:first-child { border-bottom-left-radius: 11px; } table.list tbody tr:last-child:hover > td:last-child { border-bottom-right-radius: 11px; }
+    .name-link:hover { text-decoration: underline; } .ib:not(:disabled):hover { background: var(--bg); color: var(--text-primary); } .ib.del:hover { border-color: #FECACA; background: #FCE6E6; color: #D6363C; } .back-btn:hover { background: #E9ECF1; color: var(--text-primary); }
+  }
+  /* ファイルを入れる所 */
+  .drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px 16px; border: 1px dashed #C3C7CE; border-radius: 12px; background: var(--surface); color: var(--text-secondary); font-size: 13px; text-align: center; cursor: pointer; }
+  .drop b { color: var(--text-primary); font-weight: 600; } .drop small { font-size: 12px; color: var(--text-muted); } .drop.drag { border-color: var(--accent); background: var(--accent-light); }
+  @media (hover: hover) and (pointer: fine) { .drop:hover { border-color: var(--accent); background: var(--accent-light); } }
+  /* ヘッダーの右上（全アプリ共通） */
+  header .hd-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .header-email { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+  header .hd-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-secondary); text-decoration: none; cursor: pointer; }
+  header .hd-btn:hover { background: var(--bg); color: var(--text-primary); } header .hd-btn > svg { display: block; width: 16px; height: 16px; margin: 0; } header .hd-btn[hidden] { display: none; }
+  .auth-btn { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-family: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; } .auth-btn:hover { background: var(--bg); } .auth-btn span { display: inline-flex; align-items: center; gap: 4px; }
+  @media (max-width: 720px) {
+    .page { padding: 14px 16px 48px; } header .hd-right { gap: 0; } table.list .ops { width: auto; } .header-email { display: none; }
+    header .hd-btn, .auth-btn { border-color: transparent; background: none; } .auth-btn { width: 32px; padding: 0; justify-content: center; } .auth-btn span { font-size: 0; gap: 0; } .auth-btn svg { width: 16px; height: 16px; }
+  }
 
-.file-badges { display: flex; gap: 8px; align-items: center; }
-.file-badge{ display: inline-flex; align-items: center; height: 21px; font-size: 12px; padding: 0 10px; border-radius: 999px; font-weight: 600; }
-.badge-old { background: #f3f4f6; color: var(--text-secondary); }
-.badge-new { background: var(--accent-light); color: #158568; }
-.badge-arrow { color: var(--text-muted); font-size: 13px; }
-
-.portal-btn{ height: 32px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; font-family: inherit; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
-.portal-btn:hover { background: #f3f4f6; color: var(--text-primary); }
-
-/* ── App layout ── */
-.app-body {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-  height: calc(100vh - 68px);
-}
-
-/* ── Sidebar ── */
-.sidebar {
-  width: 260px;
-  flex-shrink: 0;
-  background: #fff;
-  border-right: 1px solid #e5e7eb;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.sidebar-head {
-  padding: 14px 16px 10px;
-  border-bottom: 1px solid #f3f4f6;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.sidebar-head h2 { font-size: 15px; font-weight: 600; }
-.clear-history-btn{ height: 32px; font-size: 13px; font-weight: 600; font-family: inherit; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); cursor: pointer; padding: 0 12px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; }
-.clear-history-btn:hover{ background: #FCE6E6; color: #D6363C; border-color: #FECACA; }
-
-.history-list {
-  flex: 1;
-  overflow-y: auto;
-  padding: 8px 0;
-}
-.history-empty{ padding: 28px 16px; text-align: center; font-size: 13px; color: var(--text-secondary); }
-.history-empty .he-icon { margin-bottom: 8px; display: flex; justify-content: center; }
-
-.h-item{ padding: 10px 16px; cursor: pointer; border-bottom: 1px solid var(--border); position: relative; }
-.h-item:hover { background: #f9fafb; }
-.h-item.active{ background: var(--accent-light); }
-.h-item-date { font-size: 12px; color: var(--text-muted); margin-bottom: 3px; }
-.h-item-files {
-  font-size: 13px; font-weight: 600; color: var(--text-primary);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  margin-bottom: 5px;
-}
-.h-item-badges { display: flex; gap: 4px; flex-wrap: wrap; }
-.h-badge{ display: inline-flex; align-items: center; height: 21px; font-size: 12px; padding: 0 8px; border-radius: 999px; font-weight: 600; }
-.h-badge-added   { background: #dcfce7; color: #15803d; }
-.h-badge-removed { background: #FCE6E6; color: #D6363C; }
-.h-badge-date    { background: #fef9c3; color: #a16207; }
-.h-badge-status  { background: #ede9fe; color: #7c3aed; }
-.h-item-del {
-  position: absolute; top: 8px; right: 8px;
-  background: none; border: none;
-  color: #d1d5db; cursor: pointer; padding: 2px 4px;
-  border-radius: 4px; display: none;
-}
-.h-item:hover .h-item-del { display: block; }
-.h-item-del:hover { background: #FCE6E6; color: #D6363C; }
-
-/* ── Main content ── */
-.main {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-/* ── Upload screen ── */
-#uploadScreen{ max-width: 720px; margin: 0 auto; padding: 20px 28px 40px; width: 100%; }
-.upload-title{ font-size: 18px; font-weight: 600; margin-bottom: 6px; }
-.upload-sub{ font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.6; }
-.upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-.drop-zone{ background: var(--surface); border: 1px dashed #C3C7CE; border-radius: 12px; padding: 24px 16px; text-align: center; cursor: pointer; position: relative; }
-.drop-zone:hover{ border-color: var(--accent); background: var(--accent-light); }
-.drop-zone.loaded{ border-color: var(--accent); border-style: solid; background: var(--accent-light); }
-.dz-icon { margin-bottom: 8px; display: flex; justify-content: center; color: var(--text-secondary); }
-.dz-label { font-size: 13px; color: #374151; font-weight: 600; margin-bottom: 4px; }
-.dz-sub { font-size: 12px; color: var(--text-muted); }
-.dz-file { font-size: 12px; color: #158568; font-weight: 600; margin-top: 8px; word-break: break-all; }
-input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.dz-delete{ position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 8px; background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 10; }
-.dz-delete:hover{ background: #FCE6E6; color: #D6363C; border-color: #FECACA; }
-.drop-zone.loaded .dz-delete { display: flex; }
-
-.key-section {
-  background: #fff; border-radius: 12px;
-  padding: 16px 18px; margin-bottom: 14px;
-  border: 1px solid var(--border);
-  display: none;
-}
-.key-section h3{ font-size: 15px; font-weight: 600; margin-bottom: 10px; }
-.key-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.key-chip{ display: inline-flex; align-items: center; height: 32px; background: var(--surface); border-radius: 8px; padding: 0 12px; font-size: 13px; cursor: pointer; border: 1px solid var(--border); }
-.key-chip:hover { border-color: #70CEB5; }
-.key-chip input { display: none; }
-.key-chip.checked{ background: var(--accent-light); border-color: var(--accent); color: #158568; font-weight: 600; }
-
-.run-btn{ display: none; margin-left: auto; height: 32px; padding: 0 16px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; }
-.run-btn:hover{ filter: brightness(.95); }
-
-/* ── Result screen ── */
-#resultScreen { display: none; flex: 1; flex-direction: column; }
-
-.summary{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 14px 28px 0; max-width: 960px; margin: 0 auto; width: 100%; }
-.stat{ background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; cursor: pointer; user-select: none; }
-.stat:hover{ background: #F5F6F8; }
-.stat.active{ border-color: var(--accent); background: var(--accent-light); }
-.stat-num{ font-size: 24px; font-weight: 600; line-height: 1.2; }
-.stat-added   .stat-num { color: #16a34a; }
-.stat-removed .stat-num { color: #D6363C; }
-.stat-date    .stat-num { color: #d97706; }
-.stat-status  .stat-num { color: #7c3aed; }
-.stat-label { font-size: 13px; font-weight: 600; margin-top: 4px; }
-.stat-sub   { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-
-.section{ max-width: 960px; margin: 16px auto 0; padding: 0 28px 40px; display: none; width: 100%; }
-.section.active { display: block; }
-.section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.section-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; }
-.section-count{ font-size: 12px; color: var(--text-muted); }
-
-.cards{ display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-.card{ padding: 12px 16px; display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: start; }
-.card + .card { border-top: 1px solid var(--border); }
-.card-icon {
-  width: 32px; height: 32px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-}
-.card-added   .card-icon { background: #dcfce7; color: #16a34a; }
-.card-removed .card-icon { background: #FCE6E6; color: #D6363C; }
-.card-date    .card-icon { background: #fef3c7; color: #d97706; }
-.card-status  .card-icon { background: #ede9fe; color: #7c3aed; }
-.card-name { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
-.card-meta { font-size: 12px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.card-meta span { display: inline-flex; align-items: center; gap: 3px; }
-.card-id { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
-
-.date-change{ margin-top: 6px; font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.date-old { color: var(--text-muted); text-decoration: line-through; }
-.date-new { color: #16a34a; font-weight: 600; }
-
-.status-change {
-  margin-top: 6px; font-size: 12px;
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-}
-.pill{ display: inline-flex; align-items: center; height: 21px; padding: 0 10px; border-radius: 999px; font-weight: 600; font-size: 12px; }
-.pill-cancel  { background: #FCE6E6; color: #D6363C; }
-.pill-applied { background: #dcfce7; color: #16a34a; }
-.pill-other   { background: #f3f4f6; color: #374151; }
-
-.empty { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 13px; }
-.empty-icon { margin-bottom: 10px; display: flex; justify-content: center; }
-
-.back-btn{ display: inline-flex; align-items: center; gap: 6px; height: 32px; margin: 14px 28px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; color: var(--text-secondary); align-self: flex-start; }
-.back-btn:hover { background: #f3f4f6; }
-
-/* スマホ（720px 以下） */
-@media (max-width: 720px) {
-  header.app-header { flex-wrap: wrap; height: auto; min-height: 68px; padding: 10px 16px; gap: 8px 12px; position: sticky; top: 0; }
-  .app-title { margin-right: 0; }
-  .header-center { order: 9; flex: 0 1 100%; height: auto; min-width: 0; }
-  .header-center:not(:has(.file-badges[style*="flex"])) { display: none; }
-  .file-badges { min-width: 0; max-width: 100%; gap: 6px; }
-  .file-badge { min-width: 0; border-radius: 8px; line-height: 1.4; overflow-wrap: anywhere; }
-  .badge-arrow { flex: none; }
-  .portal-btn { border-color: transparent; background: none; width: 32px; padding: 0; justify-content: center; gap: 0; font-size: 0; }
-
-  /* 履歴は、ファイルを選ぶ画面の下に並べる（結果の画面では出さない） */
-  .app-body { flex-direction: column; height: auto; overflow: visible; }
-  .main { flex: none; overflow: visible; }
-  .sidebar { display: flex; order: 2; width: auto; margin: 0 16px 40px; border: 1px solid var(--border); border-radius: 12px; }
-  .app-body:has(#uploadScreen[style*="none"]) .sidebar { display: none; }
-  .history-list { flex: none; }
-  .history-empty { color: var(--text-muted); }
-  .h-item { padding-right: 52px; }
-  .h-item-del { display: flex; align-items: center; justify-content: center; top: 50%; right: 10px; width: 32px; height: 32px; margin-top: -16px; color: var(--text-muted); }
-
-  #uploadScreen { margin: 0 auto; padding: 20px 16px 24px; }
-  .upload-sub { margin-bottom: 16px; }
-  .upload-grid { grid-template-columns: minmax(0, 1fr); }
-  .drop-zone { padding: 20px 44px; }
-  .key-section { padding: 16px; }
-  .back-btn { margin: 14px 16px 0; }
-  .summary { grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 0; }
-  .stat { padding: 12px 14px; }
-  .section { padding: 0 16px 40px; }
-  .section-title, .section-count { white-space: nowrap; }
-  .card { grid-template-columns: 32px minmax(0, 1fr); }
-  .card-id { display: none; }
-  .card-meta { gap: 4px 10px; }
-  .card-meta span { min-width: 0; align-items: flex-start; overflow-wrap: anywhere; }
-  .card-meta span svg { margin-top: 3px; }
-}
+  .btn { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 6px; height: 32px; padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; } .btn:hover { background: var(--bg); }
+  .btn.main { border-color: transparent; background: var(--accent); color: #fff; } .btn.main:hover { filter: brightness(.95); } .btn:disabled { opacity: .5; cursor: default; filter: none; }
+  /* ファイルを選ぶカード */
+  .compare { padding: 16px 18px; margin-bottom: 24px; }
+  .files { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); align-items: center; gap: 12px; color: var(--text-muted); }
+  .files .drop { position: relative; min-height: 104px; padding: 16px 44px; } .files .drop svg { color: var(--text-muted); }
+  .files .drop.loaded { border-style: solid; border-color: var(--accent); background: var(--accent-light); } .files .drop.loaded :is(svg, small) { color: var(--accent-ink); } .dz-delete.dz-delete { position: absolute; top: 8px; right: 8px; display: none; } .loaded .dz-delete.dz-delete { display: inline-flex; } .files .dz-delete svg { color: inherit; }
+  .drop small { overflow-wrap: anywhere; } .drop input[type=file] { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+  .compare-foot { display: flex; align-items: flex-end; gap: 14px; margin-top: 14px; } .compare-foot .btn { margin-left: auto; }
+  #keySection[hidden] { display: none; } #keySection h3 { margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+  .key-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .key-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: none; border-radius: 8px; background: #F3F4F6; color: var(--text-secondary); font-family: inherit; font-size: 13px; cursor: pointer; } .key-chip.checked { background: var(--accent-light); color: var(--accent-ink); font-weight: 600; }
+  /* 増減の数 */
+  .num { text-align: right; } table.list :is(th, td).num { width: 92px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .zero { color: var(--text-muted); } .plus { color: #166534; font-weight: 600; } .minus { color: #D6363C; font-weight: 600; } .chg { color: #B45309; font-weight: 600; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { position: relative; display: inline-flex; align-items: center; gap: 6px; flex: none; height: 40px; padding: 0 14px; border: none; background: none; color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; } .tabs button:hover { color: var(--text-primary); } .tabs span { font-size: 12px; color: var(--text-muted); }
+  .tabs button.on { color: var(--text-primary); font-weight: 600; } .tabs button.on::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 0; height: 2px; border-radius: 3px; background: var(--accent); }
+  .pill { display: inline-flex; align-items: center; height: 21px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; } .pill-cancel { background: #FCE6E6; color: #D6363C; } .pill-applied { background: #DCFCE7; color: #166534; } .pill-other { background: #F3F4F6; color: #374151; }
+  .old { color: var(--text-muted); } .new { font-weight: 600; } #resultScreen[hidden], #uploadScreen[hidden] { display: none; }
+  @media (max-width: 720px) {
+    header.app-header { padding: 0 16px; } .app-title { margin-right: 0; }
+    .compare { padding: 14px; } .files { grid-template-columns: minmax(0, 1fr); gap: 8px; } .files > svg { display: none; } .files .drop { min-height: 88px; } .compare-foot { flex-direction: column; align-items: stretch; } .compare-foot .btn { margin-left: 0; align-self: flex-end; }
+    .scroll { overflow-x: auto; } .scroll table.list { min-width: max-content; } .scroll table.list td { max-width: 240px; } .scroll table.list th { position: static; } .scroll:has(td.none) table.list { min-width: 0; } .scroll:has(td.none) thead { display: none; }
+  }
+  /* 保存の知らせとエラーの帯（全アプリ共通） */
+  #ui-error{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:5000;box-sizing:border-box;width:min(760px,calc(100vw - 32px));display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;background:#FCE6E6;color:#D6363C;font-size:13px;line-height:1.6;box-shadow:0 6px 16px rgba(17,24,39,.12)}
+  #ui-error[hidden]{display:none} #ui-error span{flex:1;white-space:pre-line;overflow-wrap:anywhere}
+  #ui-error button{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:none;background:none;color:inherit;cursor:pointer}
+  #ui-saved{position:fixed;right:24px;bottom:24px;z-index:5000;box-sizing:border-box;max-width:calc(100vw - 32px);display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #E4E7EC;color:#166534;font-size:13px;font-weight:600;line-height:1.5;box-shadow:0 6px 16px rgba(17,24,39,.12);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+  #ui-saved.show{opacity:1;transform:none} #ui-saved svg{flex:none}
+  @media(max-width:720px){#ui-error{top:107px} #ui-error button{width:32px;height:32px;margin:-6px -8px -6px 0} #ui-saved{right:16px;bottom:16px}}
 </style>
 </head>
 <body>
@@ -281,132 +146,82 @@ input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
     <h1 class="app-title">イベント参加者変更管理</h1>
   </div>
 
-  <div class="header-center">
-    <div class="file-badges" id="headerBadges" style="display:none">
-      <span class="file-badge badge-old" id="badge1">—</span>
-      <span class="badge-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      <span class="file-badge badge-new" id="badge2">—</span>
-    </div>
-  </div>
-
-  <div class="header-right">
-    <button class="portal-btn" title="ポータルへ戻る" onclick="if(window.opener && !window.opener.closed){ window.opener.focus(); window.close(); } else { window.top.location.href='https://anfini-aix.com/'; }">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-      ポータルへ戻る
-    </button>
+  <div class="hd-right">
+    <span class="header-email" id="headerEmail"></span>
+    <a class="hd-btn" id="logoutBtn" hidden href="/cdn-cgi/access/logout" title="ログアウト" onclick="return confirm('ログアウトしますか？（ほかの社内アプリからもログアウトします）');"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></a>
   </div>
 </header>
 
-<div class="app-body">
-
-  <!-- ═══ SIDEBAR ═══ -->
-  <aside class="sidebar">
-    <div class="sidebar-head">
-      <h2>比較履歴</h2>
-      <button class="clear-history-btn" onclick="clearAllHistory()" title="履歴をすべて削除"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"></path><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"></path></svg>全削除</button>
-    </div>
-    <div class="history-list" id="historyList">
-      <div class="history-empty" id="historyEmpty">
-        <div class="he-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg></div>
-        比較履歴はありません
-      </div>
-    </div>
-  </aside>
-
-  <!-- ═══ MAIN ═══ -->
-  <main class="main">
-
-    <!-- Upload -->
-    <div id="uploadScreen">
-      <div class="upload-title">2つのファイルをアップロード</div>
-      <div class="upload-sub">旧ファイル（Before）と新ファイル（After）を選択すると、増えた候補者・減った候補者・日程変更を自動で検出します。<br>対応ファイル：.csv / .xlsx / .xls</div>
-
-      <div class="upload-grid">
-        <div class="drop-zone" id="dz1">
-          <button class="dz-delete" onclick="clearFile(event,1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
-          <div class="dz-icon" id="dzIcon1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></div>
-          <div class="dz-label">旧ファイル（Before）</div>
-          <div class="dz-sub">CSV / Excel をアップロード</div>
-          <div class="dz-file" id="fn1"></div>
-          <input type="file" id="f1" accept=".csv,.xlsx,.xls" onchange="onFile(1)">
+<main class="page">
+  <div id="uploadScreen">
+    <div class="panel compare">
+      <div class="files">
+        <div class="drop" id="dz1">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <b>前のファイル</b>
+          <small id="fn1">CSV / Excel を選択</small>
+          <input type="file" id="f1" title="前のファイル" accept=".csv,.xlsx,.xls" onchange="onFile(1)">
+          <button class="ib dz-delete" title="外す" onclick="clearFile(event,1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
-        <div class="drop-zone" id="dz2">
-          <button class="dz-delete" onclick="clearFile(event,2)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
-          <div class="dz-icon" id="dzIcon2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></div>
-          <div class="dz-label">新ファイル（After）</div>
-          <div class="dz-sub">CSV / Excel をアップロード</div>
-          <div class="dz-file" id="fn2"></div>
-          <input type="file" id="f2" accept=".csv,.xlsx,.xls" onchange="onFile(2)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        <div class="drop" id="dz2">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <b>新しいファイル</b>
+          <small id="fn2">CSV / Excel を選択</small>
+          <input type="file" id="f2" title="新しいファイル" accept=".csv,.xlsx,.xls" onchange="onFile(2)">
+          <button class="ib dz-delete" title="外す" onclick="clearFile(event,2)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
       </div>
-
-      <div class="key-section" id="keySection">
-        <h3>行の同一性を判定するキー列（複数選択可）</h3>
-        <div class="key-chips" id="keyChips"></div>
-      </div>
-      <button class="run-btn" id="runBtn" onclick="runDiff()">差分を分析する</button>
-    </div>
-
-    <!-- Result -->
-    <div id="resultScreen">
-      <button class="back-btn" onclick="goUpload()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="m15 18-6-6 6-6"/></svg>別のファイルを比較</button>
-
-      <div class="summary">
-        <div class="stat stat-added" onclick="showSec('added')">
-          <div class="stat-num" id="n-added">—</div>
-          <div class="stat-label">新規申込</div>
-          <div class="stat-sub">増えた候補者</div>
+      <div class="compare-foot">
+        <div id="keySection" hidden>
+          <h3>同じ人とみなす項目（複数可）</h3>
+          <div class="key-chips" id="keyChips"></div>
         </div>
-        <div class="stat stat-removed" onclick="showSec('removed')">
-          <div class="stat-num" id="n-removed">—</div>
-          <div class="stat-label">キャンセル・離脱</div>
-          <div class="stat-sub">減った候補者</div>
-        </div>
-        <div class="stat stat-date" onclick="showSec('date')">
-          <div class="stat-num" id="n-date">—</div>
-          <div class="stat-label">日程変更</div>
-          <div class="stat-sub">開催日時が変わった</div>
-        </div>
-        <div class="stat stat-status" onclick="showSec('status')">
-          <div class="stat-num" id="n-status">—</div>
-          <div class="stat-label">ステータス変更</div>
-          <div class="stat-sub">申込状況が変わった</div>
-        </div>
-      </div>
-
-      <div class="section active" id="sec-added">
-        <div class="section-head">
-          <span class="section-title"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:7px;flex:none;"></span>新規申込（増えた候補者）</span>
-          <span class="section-count" id="sc-added"></span>
-        </div>
-        <div class="cards" id="cards-added"></div>
-      </div>
-      <div class="section" id="sec-removed">
-        <div class="section-head">
-          <span class="section-title"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D6363C;margin-right:7px;flex:none;"></span>キャンセル・離脱（減った候補者）</span>
-          <span class="section-count" id="sc-removed"></span>
-        </div>
-        <div class="cards" id="cards-removed"></div>
-      </div>
-      <div class="section" id="sec-date">
-        <div class="section-head">
-          <span class="section-title"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#f59e0b;margin-right:7px;flex:none;"></span>日程変更</span>
-          <span class="section-count" id="sc-date"></span>
-        </div>
-        <div class="cards" id="cards-date"></div>
-      </div>
-      <div class="section" id="sec-status">
-        <div class="section-head">
-          <span class="section-title"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#8b5cf6;margin-right:7px;flex:none;"></span>ステータス変更</span>
-          <span class="section-count" id="sc-status"></span>
-        </div>
-        <div class="cards" id="cards-status"></div>
+        <button class="btn main" id="runBtn" onclick="runDiff()" disabled>比較</button>
       </div>
     </div>
 
-  </main>
-</div>
+    <div class="bar">
+      <h2 class="ttl">比較履歴</h2>
+      <button class="btn push" id="clearHistory" onclick="clearAllHistory()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/></svg> すべて削除</button>
+    </div>
+    <div class="panel scroll">
+      <table class="list">
+        <thead><tr><th>比較日時</th><th>前のファイル</th><th>新しいファイル</th><th class="num">新規</th><th class="num">キャンセル</th><th class="num">日程変更</th><th class="num">状況変更</th><th></th></tr></thead>
+        <tbody id="historyList"></tbody>
+      </table>
+    </div>
+  </div>
 
+  <div id="resultScreen" hidden>
+    <div class="page-head">
+      <button class="back-btn" title="戻る" onclick="goUpload()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <h2 class="ttl" id="resultTitle"></h2>
+      <span class="count" id="resultAt"></span>
+    </div>
+    <div class="tabs" id="resultTabs"></div>
+    <div class="panel scroll"><table class="list" id="resultTable"></table></div>
+  </div>
+</main>
+
+<script>
+function showError(text){
+  let box=document.getElementById('ui-error');
+  if(!box){
+    box=document.createElement('div'); box.id='ui-error'; box.setAttribute('role','alert');
+    box.innerHTML='<span></span><button type="button" title="閉じる"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
+    box.querySelector('button').onclick=()=>{ box.hidden=true; };
+    document.body.append(box);
+  }
+  box.querySelector('span').textContent=text; box.hidden=false;
+}
+/* ヘッダーのメールアドレスとログアウト（全アプリ共通）。Cloudflare Access の内側で開いたときだけ出す */
+fetch('/cdn-cgi/access/get-identity').then((r) => r.ok ? r.json() : null).then((j) => {
+  if (!j || !j.email) return;
+  document.getElementById('headerEmail').textContent = j.email;
+  document.getElementById('logoutBtn').hidden = false;
+}).catch(() => {});
+</script>
 <script>
 // ══════════════════════════════════════════════════════
 //  ICONS（絵文字を廃止し、統一されたラインアイコンに置き換え）
@@ -436,7 +251,6 @@ function icon(name, size) {
 //  HISTORY  (localStorage)
 // ══════════════════════════════════════════════════════
 const STORAGE_KEY = 'ow_diff_history';
-let activeHistoryId = null;
 
 function loadHistory() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
@@ -447,97 +261,72 @@ function saveHistory(hist) {
 }
 
 function pushHistory(entry) {
-  // entry: { id, ts, file1, file2, counts, result }
+  // entry: { id, ts, file1, file2, counts, rows, keyLabel }
   const hist = loadHistory();
   hist.unshift(entry);
   if (hist.length > 30) hist.length = 30;   // keep max 30
   saveHistory(hist);
-  renderHistory();
 }
 
 function deleteHistoryItem(id, e) {
   e.stopPropagation();
-  const hist = loadHistory().filter(h => h.id !== id);
-  saveHistory(hist);
-  if (activeHistoryId === id) goUpload();
+  saveHistory(loadHistory().filter(h => h.id !== id));
   renderHistory();
 }
 
 function clearAllHistory() {
-  if (!confirm('履歴をすべて削除しますか？')) return;
+  if (!confirm('比較履歴をすべて削除しますか？')) return;
   saveHistory([]);
-  goUpload();
   renderHistory();
+}
+
+function dateTime(ts) {
+  const d = new Date(ts), p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
 function renderHistory() {
-  const hist = loadHistory();
-  const list = document.getElementById('historyList');
-  const empty = document.getElementById('historyEmpty');
-  if (!hist.length) {
-    empty.style.display = 'block';
-    // remove old items
-    [...list.querySelectorAll('.h-item')].forEach(el => el.remove());
-    return;
-  }
-  empty.style.display = 'none';
+  const hist = loadHistory(), num = (n, cls, sign = '') => `<td class="num"><span class="${n ? cls : 'zero'}">${n ? sign + n : 0}</span></td>`;
+  document.getElementById('clearHistory').hidden = !hist.length;
+  document.getElementById('clearHistory').style.display = hist.length ? '' : 'none';
+  document.getElementById('historyList').innerHTML = hist.map(h => `<tr class="go" onclick="restoreHistory('${esc(h.id)}')">
+      <td class="nw">${dateTime(h.ts)}</td><td>${esc(h.file1)}</td><td>${esc(h.file2)}</td>
+      ${num(h.counts.added, 'plus', '+')}${num(h.counts.removed, 'minus', '-')}${num(h.counts.date, 'chg')}${num(h.counts.status, 'chg')}
+      <td class="ops"><div><button class="ib del" title="削除" onclick="deleteHistoryItem('${esc(h.id)}', event)">${icon('trash', 16)}</button></div></td>
+    </tr>`).join('') || '<tr><td class="none" colspan="8">比較履歴はありません</td></tr>';
+}
 
-  // rebuild
-  [...list.querySelectorAll('.h-item')].forEach(el => el.remove());
-  hist.forEach(h => {
-    const div = document.createElement('div');
-    div.className = 'h-item' + (h.id === activeHistoryId ? ' active' : '');
-    div.dataset.id = h.id;
-    const d = new Date(h.ts);
-    const dateStr = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-    const badges = [
-      h.counts.added   ? `<span class="h-badge h-badge-added">+${h.counts.added}</span>` : '',
-      h.counts.removed ? `<span class="h-badge h-badge-removed">-${h.counts.removed}</span>` : '',
-      h.counts.date    ? `<span class="h-badge h-badge-date">日程${h.counts.date}</span>` : '',
-      h.counts.status  ? `<span class="h-badge h-badge-status">状態${h.counts.status}</span>` : '',
-    ].filter(Boolean).join('');
-    div.innerHTML = `
-      <div class="h-item-date">${dateStr}</div>
-      <div class="h-item-files">${esc(h.file1)} → ${esc(h.file2)}</div>
-      <div class="h-item-badges">${badges || '<span style="font-size:10px;color:#d1d5db">差分なし</span>'}</div>
-      <button class="h-item-del" title="削除">${icon('trash',13)}</button>`;
-    div.querySelector('.h-item-del').onclick = (e) => deleteHistoryItem(h.id, e);
-    div.onclick = () => restoreHistory(h.id);
-    list.appendChild(div);
+// 以前の履歴は画面の HTML のまま残っているので、表に出す値を取り出す
+function rowsFromOldHtml(html) {
+  const doc = new DOMParser().parseFromString(html || '', 'text/html'), text = (el) => el ? el.textContent.trim() : '';
+  return [...doc.querySelectorAll('.card')].map(card => {
+    const row = { name: text(card.querySelector('.card-name')), id: text(card.querySelector('.card-id')) };
+    card.querySelectorAll('.card-meta').forEach(meta => {
+      if (!meta.querySelector('span')) { row.updated = text(meta).replace(/^申込更新：/, ''); return; }
+      meta.querySelectorAll('span').forEach(x => { const svg = x.innerHTML; row[/M3 7l9 6/.test(svg) ? 'email' : /x="8" y="2"/.test(svg) ? 'event' : 'date'] = text(x); });
+    });
+    const pills = card.querySelectorAll('.pill'), from = card.querySelector('.date-old');
+    if (pills.length) { row.from = text(pills[0]); row.to = text(pills[1]); }
+    if (from) { row.from = text(from); row.to = text(card.querySelector('.date-new')); }
+    return row;
   });
 }
 
+let shown = null;
 function restoreHistory(id) {
-  const hist = loadHistory();
-  const entry = hist.find(h => h.id === id);
-  if (!entry) return;
-  activeHistoryId = id;
-  renderHistory();
+  const entry = loadHistory().find(h => h.id === id);
+  if (entry) showResult(entry);
+}
 
-  // restore header badges
-  document.getElementById('badge1').textContent = entry.file1;
-  document.getElementById('badge2').textContent = entry.file2;
-  document.getElementById('headerBadges').style.display = 'flex';
-
-  // restore counts
-  document.getElementById('n-added').textContent   = entry.counts.added;
-  document.getElementById('n-removed').textContent = entry.counts.removed;
-  document.getElementById('n-date').textContent    = entry.counts.date;
-  document.getElementById('n-status').textContent  = entry.counts.status;
-  document.getElementById('sc-added').textContent   = entry.counts.added + '件';
-  document.getElementById('sc-removed').textContent = entry.counts.removed + '件';
-  document.getElementById('sc-date').textContent    = entry.counts.date + '件';
-  document.getElementById('sc-status').textContent  = entry.counts.status + '件';
-
-  // restore cards HTML
-  document.getElementById('cards-added').innerHTML   = entry.result.added;
-  document.getElementById('cards-removed').innerHTML = entry.result.removed;
-  document.getElementById('cards-date').innerHTML    = entry.result.date;
-  document.getElementById('cards-status').innerHTML  = entry.result.status;
-
-  document.getElementById('uploadScreen').style.display = 'none';
-  document.getElementById('resultScreen').style.display = 'flex';
-  showSec('added');
+const SECTIONS = [['added', '新規申込', '新規申込はありません'], ['removed', 'キャンセル・離脱', 'キャンセル・離脱はありません'], ['date', '日程変更', '日程変更はありません'], ['status', '申込状況の変更', '申込状況の変更はありません']];
+function showResult(entry) {
+  shown = { ...entry, rows: entry.rows || Object.fromEntries(SECTIONS.map(([k]) => [k, rowsFromOldHtml((entry.result || {})[k])])) };
+  document.getElementById('resultTitle').textContent = `${entry.file1} → ${entry.file2}`;
+  document.getElementById('resultAt').textContent = dateTime(entry.ts);
+  document.getElementById('uploadScreen').hidden = true;
+  document.getElementById('resultScreen').hidden = false;
+  showSec((SECTIONS.find(([k]) => entry.counts[k]) || SECTIONS[0])[0]);
+  scrollTo(0, 0);
 }
 
 // ══════════════════════════════════════════════════════
@@ -593,11 +382,6 @@ function splitLine(line) {
   return res;
 }
 
-function fileIconSvg(name) {
-  const ext = (name || '').split('.').pop().toLowerCase();
-  return (ext === 'xlsx' || ext === 'xls') ? icon('barChart', 28) : icon('fileText', 28);
-}
-
 // ══════════════════════════════════════════════════════
 //  STATE
 // ══════════════════════════════════════════════════════
@@ -610,19 +394,18 @@ function clearFile(e, slot) {
   if (slot === 1) csv1 = null; else csv2 = null;
   fileNames[slot - 1] = '';
   document.getElementById('f' + slot).value = '';
-  document.getElementById('fn' + slot).textContent = '';
+  document.getElementById('fn' + slot).textContent = 'CSV / Excel を選択';
   document.getElementById('dz' + slot).classList.remove('loaded');
-  document.getElementById('dzIcon' + slot).innerHTML = icon('fileText', 28);
-  document.getElementById('keySection').style.display = 'none';
-  document.getElementById('runBtn').style.display = 'none';
+  document.getElementById('keySection').hidden = true;
+  document.getElementById('runBtn').disabled = true;
 }
 
 function onFile(slot) {
   const file = document.getElementById('f' + slot).files[0];
   if (!file) return;
   fileNames[slot - 1] = file.name.replace(/\.(csv|xlsx|xls)$/i, '').replace(/_/g, ' ');
-  document.getElementById('dzIcon' + slot).innerHTML = fileIconSvg(file.name);
   parseFile(file, parsed => {
+    if (!parsed.rows.length) { clearFile(new Event('x'), slot); showError(`「${file.name}」にデータがありません`); return; }
     if (slot === 1) csv1 = parsed; else csv2 = parsed;
     document.getElementById('fn' + slot).textContent = file.name;
     document.getElementById('dz' + slot).classList.add('loaded');
@@ -637,17 +420,18 @@ function setupKeys() {
   const chips = document.getElementById('keyChips');
   chips.innerHTML = '';
   allH.forEach(h => {
-    const div = document.createElement('div');
+    const div = document.createElement('button');
+    div.type = 'button';
     div.className = 'key-chip' + (selectedKeys.has(h) ? ' checked' : '');
-    div.innerHTML = `<input type="checkbox" ${selectedKeys.has(h) ? 'checked' : ''}><span>${esc(h)}</span>`;
+    div.textContent = h;
     div.onclick = () => {
       if (selectedKeys.has(h)) { if (selectedKeys.size > 1) { selectedKeys.delete(h); div.classList.remove('checked'); } }
       else { selectedKeys.add(h); div.classList.add('checked'); }
     };
     chips.appendChild(div);
   });
-  document.getElementById('keySection').style.display = 'block';
-  document.getElementById('runBtn').style.display = 'block';
+  document.getElementById('keySection').hidden = false;
+  document.getElementById('runBtn').disabled = false;
 }
 
 // ══════════════════════════════════════════════════════
@@ -694,166 +478,54 @@ function runDiff() {
 
   const counts = { added: added.length, removed: removed.length, date: dateChanged.length, status: statusChanged.length };
 
-  document.getElementById('n-added').textContent   = counts.added;
-  document.getElementById('n-removed').textContent = counts.removed;
-  document.getElementById('n-date').textContent    = counts.date;
-  document.getElementById('n-status').textContent  = counts.status;
-  document.getElementById('sc-added').textContent   = counts.added + '件';
-  document.getElementById('sc-removed').textContent = counts.removed + '件';
-  document.getElementById('sc-date').textContent    = counts.date + '件';
-  document.getElementById('sc-status').textContent  = counts.status + '件';
-
-  document.getElementById('badge1').textContent = fileNames[0] || 'Before';
-  document.getElementById('badge2').textContent = fileNames[1] || 'After';
-  document.getElementById('headerBadges').style.display = 'flex';
-
-  renderCards('cards-added', added, 'added', cols);
-  renderCards('cards-removed', removed, 'removed', cols);
-  renderDateCards('cards-date', dateChanged, cols);
-  renderStatusCards('cards-status', statusChanged, cols);
-
-  // save to history
-  const id = Date.now().toString();
-  activeHistoryId = id;
-  pushHistory({
-    id, ts: Date.now(),
-    file1: fileNames[0] || 'Before',
-    file2: fileNames[1] || 'After',
-    counts,
-    result: {
-      added:   document.getElementById('cards-added').innerHTML,
-      removed: document.getElementById('cards-removed').innerHTML,
-      date:    document.getElementById('cards-date').innerHTML,
-      status:  document.getElementById('cards-status').innerHTML,
+  // 表に出す項目だけにして、履歴に残す
+  const pick = r => {
+    const v = c => c ? String(r[c] || '') : '';
+    return { name: v(nameCol), id: keys.map(k => r[k] || '').join(' / '), date: v(dateCol), event: v(eventCol), email: v(emailCol), updated: v(updCol) };
+  };
+  const entry = {
+    id: Date.now().toString(), ts: Date.now(),
+    file1: fileNames[0] || '前のファイル', file2: fileNames[1] || '新しいファイル',
+    counts, keyLabel: keys.join(' / '),
+    rows: {
+      added: added.map(pick), removed: removed.map(pick),
+      date: dateChanged.map(({ r1, r2 }) => ({ ...pick(r2), date: '', from: r1[dateCol] || '', to: r2[dateCol] || '' })),
+      status: statusChanged.map(({ r2, s1, s2 }) => ({ ...pick(r2), from: s1, to: s2 })),
     }
-  });
-
-  document.getElementById('uploadScreen').style.display = 'none';
-  document.getElementById('resultScreen').style.display = 'flex';
-  showSec('added');
+  };
+  pushHistory(entry);
+  showResult(entry);
 }
 
 // ══════════════════════════════════════════════════════
-//  RENDER CARDS
-// ══════════════════════════════════════════════════════
-function renderCards(containerId, rows, type, cols) {
-  const el = document.getElementById(containerId);
-  if (!rows.length) {
-    el.innerHTML = `<div class="empty"><div class="empty-icon">${icon('checkCircle',32)}</div>該当する候補者はいません</div>`;
-    return;
-  }
-  const icons = { added: icon('plus',16), removed: icon('minus',16) };
-  el.innerHTML = rows.map(r => {
-    const name    = cols.nameCol  ? esc(r[cols.nameCol]  || '—') : '—';
-    const event   = cols.eventCol ? esc(r[cols.eventCol] || '')  : '';
-    const date    = cols.dateCol  ? esc(r[cols.dateCol]  || '')  : '';
-    const email   = cols.emailCol ? esc(r[cols.emailCol] || '')  : '';
-    const updated = cols.updCol   ? esc(r[cols.updCol]   || '')  : '';
-    const id      = [...selectedKeys].map(k => esc(r[k] || '')).join(' / ');
-    return `<div class="card card-${type}">
-      <div class="card-icon">${icons[type]}</div>
-      <div>
-        <div class="card-name">${name}</div>
-        <div class="card-meta">
-          ${date  ? `<span>${icon('calendar',12)} ${date}</span>` : ''}
-          ${event ? `<span>${icon('clipboardList',12)} ${event}</span>` : ''}
-          ${email ? `<span>${icon('mail',12)} ${email}</span>` : ''}
-        </div>
-        ${updated ? `<div class="card-meta" style="margin-top:4px;color:var(--text-muted)">申込更新：${updated}</div>` : ''}
-      </div>
-      <div class="card-id">${id}</div>
-    </div>`;
-  }).join('');
-}
-
-function renderDateCards(containerId, items, cols) {
-  const el = document.getElementById(containerId);
-  if (!items.length) { el.innerHTML = `<div class="empty"><div class="empty-icon">${icon('calendar',32)}</div>日程変更はありません</div>`; return; }
-  el.innerHTML = items.map(({ r1, r2 }) => {
-    const name  = cols.nameCol  ? esc(r2[cols.nameCol]  || '—') : '—';
-    const event = cols.eventCol ? esc(r2[cols.eventCol] || '') : '';
-    const email = cols.emailCol ? esc(r2[cols.emailCol] || '') : '';
-    const od    = cols.dateCol  ? esc(r1[cols.dateCol]  || '') : '';
-    const nd    = cols.dateCol  ? esc(r2[cols.dateCol]  || '') : '';
-    const id    = [...selectedKeys].map(k => esc(r2[k] || '')).join(' / ');
-    return `<div class="card card-date">
-      <div class="card-icon">${icon('refreshCw',16)}</div>
-      <div>
-        <div class="card-name">${name}</div>
-        <div class="card-meta">
-          ${event ? `<span>${icon('clipboardList',12)} ${event}</span>` : ''}
-          ${email ? `<span>${icon('mail',12)} ${email}</span>` : ''}
-        </div>
-        <div class="date-change">
-          <span class="date-old">${od}</span>
-          <span style="color:var(--text-muted)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          <span class="date-new">${nd}</span>
-        </div>
-      </div>
-      <div class="card-id">${id}</div>
-    </div>`;
-  }).join('');
-}
-
-function renderStatusCards(containerId, items, cols) {
-  const el = document.getElementById(containerId);
-  if (!items.length) { el.innerHTML = `<div class="empty"><div class="empty-icon">${icon('bell',32)}</div>ステータス変更はありません</div>`; return; }
-  el.innerHTML = items.map(({ r1, r2, s1, s2 }) => {
-    const name  = cols.nameCol  ? esc(r2[cols.nameCol]  || '—') : '—';
-    const event = cols.eventCol ? esc(r2[cols.eventCol] || '') : '';
-    const date  = cols.dateCol  ? esc(r2[cols.dateCol]  || '') : '';
-    const email = cols.emailCol ? esc(r2[cols.emailCol] || '') : '';
-    const id    = [...selectedKeys].map(k => esc(r2[k] || '')).join(' / ');
-    const pc = s => /キャンセル/.test(s) ? 'pill-cancel' : /申し込み/.test(s) ? 'pill-applied' : 'pill-other';
-    return `<div class="card card-status">
-      <div class="card-icon">${icon('bell',16)}</div>
-      <div>
-        <div class="card-name">${name}</div>
-        <div class="card-meta">
-          ${date  ? `<span>${icon('calendar',12)} ${date}</span>` : ''}
-          ${event ? `<span>${icon('clipboardList',12)} ${event}</span>` : ''}
-          ${email ? `<span>${icon('mail',12)} ${email}</span>` : ''}
-        </div>
-        <div class="status-change">
-          <span class="pill ${pc(s1)}">${esc(s1)}</span>
-          <span style="color:var(--text-muted)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          <span class="pill ${pc(s2)}">${esc(s2)}</span>
-        </div>
-      </div>
-      <div class="card-id">${id}</div>
-    </div>`;
-  }).join('');
-}
-
-// ══════════════════════════════════════════════════════
-//  UI HELPERS
+//  結果の表
 // ══════════════════════════════════════════════════════
 function showSec(tab) {
-  ['added','removed','date','status'].forEach(s => {
-    document.getElementById('sec-' + s).classList.remove('active');
-    document.querySelector('.stat-' + s).classList.remove('active');
-  });
-  document.getElementById('sec-' + tab).classList.add('active');
-  document.querySelector('.stat-' + tab).classList.add('active');
+  document.getElementById('resultTabs').innerHTML = SECTIONS.map(([k, label]) => `<button type="button" class="${k === tab ? 'on' : ''}" onclick="showSec('${k}')">${label} <span>${shown.counts[k]}</span></button>`).join('');
+  const rows = shown.rows[tab] || [], pill = s => s ? `<span class="pill ${/キャンセル/.test(s) ? 'pill-cancel' : /申し込み/.test(s) ? 'pill-applied' : 'pill-other'}">${esc(s)}</span>` : '-';
+  const change = tab === 'status' ? pill : null;
+  // 値のある項目だけを列にする
+  const cols = [
+    ['name', '氏名', v => `<b style="font-weight:600">${esc(v || '-')}</b>`],
+    ['from', '変更前', change || (v => `<span class="old">${esc(v || '-')}</span>`)], ['to', '変更後', change || (v => `<span class="new">${esc(v || '-')}</span>`)],
+    ['date', '開催日時'], ['event', 'イベント'], ['email', 'メールアドレス'], ['updated', '申込更新'], ['id', shown.keyLabel || '照合した項目'],
+  ].filter(([k]) => k === 'name' || rows.some(r => r[k]));
+  document.getElementById('resultTable').innerHTML = rows.length
+    ? `<thead><tr>${cols.map(([, label]) => `<th>${esc(label)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(([k, , f]) => `<td>${f ? f(r[k]) : esc(r[k] || '-')}</td>`).join('')}</tr>`).join('')}</tbody>`
+    : `<tbody><tr><td class="none">${SECTIONS.find(([k]) => k === tab)[2]}</td></tr></tbody>`;
 }
 
 function goUpload() {
-  activeHistoryId = null;
+  shown = null; csv1 = csv2 = null; selectedKeys = new Set();
+  clearFile(new Event('x'), 1); clearFile(new Event('x'), 2);
+  document.getElementById('uploadScreen').hidden = false;
+  document.getElementById('resultScreen').hidden = true;
   renderHistory();
-  csv1 = csv2 = null; selectedKeys = new Set(); fileNames = ['',''];
-  ['f1','f2'].forEach(id => document.getElementById(id).value = '');
-  ['fn1','fn2'].forEach(id => document.getElementById(id).textContent = '');
-  ['dz1','dz2'].forEach(id => document.getElementById(id).classList.remove('loaded'));
-  ['dzIcon1','dzIcon2'].forEach(id => document.getElementById(id).innerHTML = icon('fileText', 28));
-  document.getElementById('keySection').style.display = 'none';
-  document.getElementById('runBtn').style.display = 'none';
-  document.getElementById('headerBadges').style.display = 'none';
-  document.getElementById('uploadScreen').style.display = 'block';
-  document.getElementById('resultScreen').style.display = 'none';
+  scrollTo(0, 0);
 }
 
 function esc(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
 // init
