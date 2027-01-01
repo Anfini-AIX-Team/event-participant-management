@@ -37,6 +37,7 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 
 /* ── Header（共通フォーマット：高さ68px固定、ロゴ36px、タイトル16px/600） ── */
 header.app-header {
+  position: sticky; top: 0; z-index: 100;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   box-sizing: border-box;
